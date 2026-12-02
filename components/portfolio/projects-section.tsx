@@ -1,27 +1,80 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { projects, type Project } from '@/lib/portfolio-data'
 
 function ProjectCard({ project }: { project: Project }) {
   const [imageFailed, setImageFailed] = useState(false)
+  const [imageOpen, setImageOpen] = useState(false)
+  const [zoom, setZoom] = useState(1)
+  const viewerRef = useRef<HTMLDivElement>(null)
   const initials = project.id.toUpperCase().slice(0, 3)
+
+  useEffect(() => {
+    if (!imageOpen) return
+
+    viewerRef.current?.focus()
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setImageOpen(false)
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [imageOpen])
 
   return (
     <article className="group relative bg-surface-container rounded-2xl overflow-hidden border border-outline-variant/10 hover:border-primary/30 transition-all duration-300 hover:shadow-[0_0_25px_rgba(20,184,166,0.18)] flex flex-col">
       {project.image && !imageFailed ? (
-        <div className="h-48 bg-slate-900 overflow-hidden">
-          <img
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            alt={`${project.title} project preview`}
-            src={project.image}
-            loading="lazy"
-            onError={() => setImageFailed(true)}
-          />
+        <div className="h-64 md:h-72 bg-slate-950/70 p-3">
+          <button
+            type="button"
+            className="h-full w-full cursor-zoom-in rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            aria-label={`Open and zoom ${project.title} image`}
+            onClick={() => { setZoom(1); setImageOpen(true) }}
+          >
+            <img
+              className="w-full h-full object-contain"
+              alt={`${project.title} project preview`}
+              src={project.image}
+              loading="lazy"
+              onError={() => setImageFailed(true)}
+            />
+          </button>
         </div>
       ) : (
-        <div role="img" aria-label={`${project.title} image placeholder`} className="h-48 bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 flex items-center justify-center">
+        <div role="img" aria-label={`${project.title} image placeholder`} className="h-64 md:h-72 bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 flex items-center justify-center">
           <span className="text-5xl font-bold tracking-widest text-primary/60" aria-hidden="true">{initials}</span>
+        </div>
+      )}
+
+      {imageOpen && project.image && !imageFailed && (
+        <div
+          ref={viewerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.title} image viewer`}
+          tabIndex={-1}
+          className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex flex-col p-4 md:p-8 focus:outline-none"
+          onClick={() => setImageOpen(false)}
+        >
+          <div className="flex items-center justify-between gap-4 text-white mb-4" onClick={(event) => event.stopPropagation()}>
+            <h2 className="text-base md:text-lg font-semibold truncate">{project.title}</h2>
+            <button type="button" className="rounded-lg bg-white/10 px-3 py-2 hover:bg-white/20" aria-label="Close image viewer" onClick={() => setImageOpen(false)}>
+              Close <span aria-hidden="true">×</span>
+            </button>
+          </div>
+          <div className="min-h-0 flex-1 overflow-auto flex items-center justify-center" onClick={(event) => event.stopPropagation()}>
+            <img
+              src={project.image}
+              alt={`${project.title} enlarged project image`}
+              className="max-h-[75vh] max-w-[95vw] object-contain transition-transform duration-200"
+              style={{ transform: `scale(${zoom})` }}
+            />
+          </div>
+          <div className="flex items-center justify-center gap-3 text-white mt-4" onClick={(event) => event.stopPropagation()}>
+            <button type="button" className="h-10 w-10 rounded-lg bg-white/10 text-xl hover:bg-white/20 disabled:opacity-40" aria-label="Zoom out" disabled={zoom <= 1} onClick={() => setZoom((value) => Math.max(1, value - 0.5))}>−</button>
+            <button type="button" className="min-w-16 rounded-lg bg-white/10 px-3 py-2 text-sm hover:bg-white/20" aria-label="Reset zoom" onClick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>
+            <button type="button" className="h-10 w-10 rounded-lg bg-white/10 text-xl hover:bg-white/20 disabled:opacity-40" aria-label="Zoom in" disabled={zoom >= 3} onClick={() => setZoom((value) => Math.min(3, value + 0.5))}>+</button>
+          </div>
         </div>
       )}
 
