@@ -2,10 +2,10 @@
 
 export function FooterSection() {
   return (
-    <section className="py-24 px-8 border-t border-outline-variant/20">
+    <section className="py-24 px-8 border-t border-outline-variant/20" id="contact">
       <div className="max-w-7xl mx-auto text-center">
         <h2 className="text-4xl font-bold text-on-surface mb-8" style={{ fontFamily: 'Manrope, sans-serif' }}>
-          <span className="text-primary">05.</span> Get in Touch
+          <span className="text-primary">06.</span> Get in Touch
         </h2>
         <p className="text-on-surface-variant max-w-2xl mx-auto mb-12">
           I&apos;m always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hello, feel free to reach out!
@@ -36,7 +36,7 @@ export function FooterSection() {
             </div>
             <div className="text-left">
               <p className="text-sm text-on-surface-variant">Phone</p>
-              <p className="text-on-surface font-semibold">+251 946693599</p>
+              <p className="text-on-surface font-semibold">+251 946 693 599</p>
             </div>
           </a>
 

@@ -1,43 +1,34 @@
 'use client'
 
-import { skillCategories } from '@/lib/portfolio-data'
+import { allSkills, skillCategories } from '@/lib/portfolio-data'
 
 export function SkillsSection() {
-  const skillsList = [
-    { name: 'React', icon: '⚛️' },
-    { name: 'Flutter', icon: '📱' },
-    { name: 'NestJS', icon: '🦅' },
-    { name: 'Node.js', icon: '🟢' },
-    { name: 'Laravel', icon: '🔴' },
-    { name: 'PostgreSQL', icon: '🐘' },
-    { name: 'Firebase', icon: '🔥' },
-    { name: 'TypeScript', icon: '📘' },
-    { name: 'Python', icon: '🐍' },
-    { name: 'Docker', icon: '🐳' },
-    { name: 'Supabase', icon: '🟢' },
-    { name: 'Redis', icon: '🔴' },
-  ]
+  const skillIcons: Record<string, string> = {
+    NestJS: '◆', 'Node.js': '●', TypeScript: 'TS', PostgreSQL: '◉', Laravel: '◆',
+    React: '⚛', Flutter: '▣', Docker: '▦', Redis: '◆', Angular: '◈',
+    'ASP.NET Core': '.NET', BullMQ: '↗',
+  }
 
   return (
     <section className="py-24 px-8" id="skills">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-on-surface mb-4" style={{ fontFamily: 'Manrope, sans-serif' }}>
-            <span className="text-primary">04.</span> Technical Arsenal
+            <span className="text-primary">05.</span> Technical Skills
           </h2>
           <p className="text-on-surface-variant max-w-xl mx-auto">
-            Modern tools and frameworks I use to build world-class digital products.
+            Backend, frontend, mobile, data, infrastructure, and integration technologies used across my projects.
           </p>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {skillsList.map((skill) => (
+          {allSkills.map((name) => (
             <div
-              key={skill.name}
+              key={name}
               className="bg-surface-container-high p-4 rounded-xl flex items-center gap-3 border border-outline-variant/10 hover:border-primary/30 transition-colors"
             >
-              <span className="text-2xl">{skill.icon}</span>
-              <span className="text-sm font-label uppercase tracking-widest text-on-surface">{skill.name}</span>
+              <span className="text-xl font-bold text-primary" aria-hidden="true">{skillIcons[name] ?? '•'}</span>
+              <span className="text-sm font-label uppercase tracking-widest text-on-surface">{name}</span>
             </div>
           ))}
         </div>

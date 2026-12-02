@@ -23,7 +23,7 @@ export function EducationSection() {
             </div>
             
             <div className="bg-primary/10 text-primary px-4 py-2 rounded-lg font-bold font-label tracking-widest text-sm">
-              Started in {education.year}
+              Graduated {education.graduation}
             </div>
           </div>
         </div>

@@ -17,11 +17,11 @@ export function HeroSection() {
         </h1>
 
         <p className="text-lg md:text-2xl text-on-surface-variant mb-4 font-light" style={{ fontFamily: 'Manrope, sans-serif' }}>
-          Software Engineer | Full-Stack & Flutter Developer
+          Backend-Focused Software Engineer | Full-Stack & Flutter Developer
         </p>
 
         <p className="text-base md:text-lg text-on-surface-variant/80 max-w-2xl mx-auto mb-10 leading-relaxed">
-          Building production-ready web, mobile, and AI solutions that clients actually use.
+          Building production web and mobile applications with a focus on backend systems, APIs, integrations, and production delivery.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4 md:gap-6">

@@ -16,7 +16,7 @@ export function ExperienceSection() {
               <div className={`flex-1 md:w-1/2 pt-1 pl-12 ${index % 2 === 0 ? 'md:pl-0 md:pr-12 md:text-right' : 'md:pl-12 md:text-left'}`}>
                 <h3 className="text-2xl font-bold text-primary">{exp.title}</h3>
                 <p className="text-on-surface-variant font-label uppercase tracking-widest text-sm mb-4">
-                  {exp.company} | {exp.period}
+                  {exp.company} | {exp.location} | {exp.period}
                 </p>
               </div>
 

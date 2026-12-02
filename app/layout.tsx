@@ -7,8 +7,8 @@ const _inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
 const _manrope = Manrope({ subsets: ["latin"], variable: '--font-manrope' });
 
 export const metadata: Metadata = {
-  title: 'Abduselam Jibril | Full-Stack & Flutter Developer',
-  description: 'Portfolio of Abduselam Jibril Ahmed, a Full-Stack Software Engineer and Flutter Mobile Developer specializing in scalable web, mobile, and AI solutions.',
+  title: 'Abduselam Jibril Ahmed | Backend-Focused Software Engineer',
+  description: 'Portfolio of Abduselam Jibril Ahmed, a backend-focused software engineer building production web and mobile applications with NestJS, Node.js, Laravel, TypeScript, PostgreSQL, React, and Flutter.',
   icons: {
     icon: '/icon.svg',
     apple: '/icon.svg',
