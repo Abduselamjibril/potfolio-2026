@@ -82,21 +82,22 @@
 
 @theme inline {
   --font-sans: var(--font-inter), 'Inter Fallback', sans-serif;
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-display: var(--font-manrope), 'Inter Fallback', sans-serif;
+  --font-mono: var(--font-mono), monospace;
   
-  --color-surface: #0F172A;
+  --color-surface: #090D16;
   --color-primary: #14B8A6;
   --color-primary-container: #14B8A6;
   --color-on-primary: #FFFFFF;
   --color-on-primary-container: #F0FDFA;
-  --color-surface-container: #1E293B;
-  --color-surface-container-low: #171F2F;
-  --color-surface-container-high: #334155;
-  --color-surface-container-highest: #475569;
-  --color-surface-container-lowest: #0F172A;
+  --color-surface-container: #111827;
+  --color-surface-container-low: #0D1320;
+  --color-surface-container-high: #1E293B;
+  --color-surface-container-highest: #334155;
+  --color-surface-container-lowest: #090D16;
   --color-on-surface: #F8FAFC;
   --color-on-surface-variant: #94A3B8;
-  --color-outline-variant: #334155;
+  --color-outline-variant: #1E293B;
   
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -148,11 +149,20 @@
 }
 
 @layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
   .text-gradient {
-    background: linear-gradient(135deg, #14B8A6, #5EEAD4);
+    background: linear-gradient(135deg, #F8FAFC 0%, #5EEAD4 50%, #14B8A6 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+  .bg-grid-pattern {
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 }
 

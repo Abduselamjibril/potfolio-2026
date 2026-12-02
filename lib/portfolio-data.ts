@@ -32,10 +32,10 @@ export const experiences: Experience[] = [
     company: 'Sky Link Technologies PLC',
     location: 'Addis Ababa, Ethiopia',
     period: 'June 2026 - Present',
-    description: 'Lead backend-focused and full-stack delivery for production web and mobile products, from requirements and architecture through deployment and maintenance.',
+    description: 'Lead end-to-end development across production web and mobile projects, from requirements and architecture through implementation, deployment, and maintenance.',
     highlights: [
-      'Provide technical guidance and code reviews for teams typically comprising 2-3 developers.',
-      'Work across API design, integrations, database and background processing, production infrastructure, security, monitoring, and technical documentation.',
+      'Guide developers through code reviews and implementation feedback; prepare API, architecture, deployment, and setup documentation.',
+      'Manage Docker, Linux, and Nginx deployments, CI/CD, SSL/domains, production monitoring, logs, backups, and recovery.',
     ],
   },
   {
@@ -46,8 +46,8 @@ export const experiences: Experience[] = [
     period: 'February 2026 - May 2026',
     description: 'Delivered backend functionality and full-stack features for production media, business, and administrative applications.',
     highlights: [
-      'Implemented REST APIs, authentication, role-based access, payment integrations, webhooks, relational data models, and transaction workflows.',
-      'Built background jobs and real-time features; supported Docker, Linux, Nginx, and CI/CD deployments.',
+      'Designed REST APIs, authentication/RBAC, payment integrations, and webhooks; managed relational schemas and transaction workflows.',
+      'Built background workers and scheduled jobs with Redis/BullMQ, plus real-time features using Socket.IO/WebSockets.',
     ],
   },
   {
@@ -59,7 +59,7 @@ export const experiences: Experience[] = [
     description: 'Developed and maintained application features across backend services and administrative platforms.',
     highlights: [
       'Worked on Minber TV, Alfaruq, iNaya Records, and RMS during full-time employment.',
-      'Applied database migrations, indexing, query optimization, caching, pagination, and pre-QA security checks.',
+      'Applied database migrations, indexing, query optimization, caching, pagination, security checks, and Swagger API testing before QA.',
     ],
   },
   {
@@ -68,10 +68,10 @@ export const experiences: Experience[] = [
     company: 'Sky Link Technologies PLC',
     location: 'Remote',
     period: 'September 2024 - June 2025',
-    description: 'Delivered remote software development work before moving into the full-time on-site role.',
+    description: 'Delivered remote software development work before transitioning into full-time permanent employment.',
     highlights: [
-      'Developed major backend, administrative, web, and Flutter components for Basirah.',
-      'Integrated payment services, Google sign-in, Firebase Cloud Messaging, and media features.',
+      'Built major backend, administrative, web, and Flutter components for Basirah.',
+      'Integrated Google sign-in, Firebase Cloud Messaging, Chapa, Stripe, and audio/video media features.',
     ],
   },
   {
@@ -79,11 +79,11 @@ export const experiences: Experience[] = [
     title: 'Software Engineering Intern',
     company: 'Sky Link Technologies PLC',
     location: 'Addis Ababa, Ethiopia',
-    period: 'July-September 2023 and July-September 2024 (45 days each)',
+    period: 'July - September 2023 & July - September 2024 (45 days each)',
     description: 'Completed two 45-day software engineering internships during university.',
     highlights: [
-      'Built secure PHP/MySQL authentication functionality and contributed to a WordPress LMS.',
-      'Supported testing, bug reporting, client training, and technical support.',
+      'Developed secure PHP/MySQL authentication functionality and contributed to a WordPress LMS.',
+      'Supported testing, bug reporting, QA, client training, and technical support.',
     ],
   },
 ]
@@ -92,30 +92,28 @@ export const projects: Project[] = [
   {
     id: 'minber',
     title: 'Minber TV - Multi-Service Media Super App',
-    description: 'Backend for a multi-service media and community platform spanning streaming, events, donations, advertising, quizzes, and Islamic finance tools.',
+    description: 'Independently developed the backend for a media and community platform covering media services, event ticketing, donations, advertising, quizzes, and Islamic finance tools.',
     tags: ['NestJS', 'TypeScript', 'PostgreSQL', 'TypeORM', 'Redis', 'Docker'],
     image: '/minber-tv.jpg',
     role: 'Backend Developer',
     context: 'Sky Link Technologies PLC',
     highlights: [
-      'Built ticket generation and QR-based redemption workflows.',
-      'Implemented permissions, notifications, administrative operations, and reporting.',
+      'Built ticket generation and QR redemption, permissions, notifications, administrative operations, and reporting.',
     ],
-    metrics: ['10K+ Google Play downloads'],
+    metrics: ['10K+ downloads'],
     link: 'https://play.google.com/store/apps/details?id=com.minbertv.minber',
     linkLabel: 'View on Google Play',
   },
   {
     id: 'alfaruq',
-    title: 'Alfaruq - Streaming & Media Platform',
-    description: 'Backend API and administrative web application for movies, series, documentaries, news, and Quran content.',
+    title: 'Alfaruq App - Streaming & Media Platform',
+    description: 'Independently developed the backend API and admin web app for movies, series, documentaries, news, and Quran content.',
     tags: ['NestJS', 'TypeScript', 'PostgreSQL', 'TypeORM', 'React', 'Docker'],
     image: '/alfaruk.jpg',
     role: 'Backend & Admin Developer',
     context: 'Sky Link Technologies PLC',
     highlights: [
-      'Implemented content management, media and resumable uploads, playback history, and user management.',
-      'Built notifications, promotions, analytics, and reporting features.',
+      'Implemented media uploads, resumable upload support, playback history, user management, notifications, promotions, analytics, and reports.',
     ],
     metrics: ['10K+ downloads', '5.0 rating · 144 reviews'],
     link: 'https://play.google.com/store/apps/details?id=com.alfaruk.app',
@@ -124,13 +122,12 @@ export const projects: Project[] = [
   {
     id: 'basirah',
     title: 'Basirah - Islamic Learning & Media Platform',
-    description: 'Backend, administrative, web, and Flutter development for an Islamic learning and media platform.',
+    description: 'Built major backend, admin, and Flutter features for audio/video content, learning progress sync, discovery, and user management.',
     tags: ['Laravel', 'PHP', 'React', 'Flutter', 'Firebase', 'Chapa', 'Stripe'],
     image: '/basirah tv.png',
     role: 'Full-Stack & Flutter Developer',
     context: 'Sky Link Technologies PLC',
     highlights: [
-      'Implemented audio and video content, learning progress synchronization, content discovery, and user management.',
       'Integrated Google sign-in, Firebase Cloud Messaging, Chapa, and Stripe.',
     ],
     metrics: ['5K+ downloads'],
@@ -140,14 +137,13 @@ export const projects: Project[] = [
   {
     id: 'inaya',
     title: 'iNaya Records - Digital Records & Media Platform',
-    description: 'Backend and administrative platform for digital records, subscriptions, and media, with additional Flutter contributions.',
+    description: 'Independently developed the backend and admin platform for catalog, authentication, subscriptions, entitlements, payments, and S3-compatible media storage.',
     tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'Chapa'],
     image: '/inaya-records.jpg',
     role: 'Backend & Admin Developer',
     context: 'Sky Link Technologies PLC',
     highlights: [
-      'Implemented authentication, Google sign-in, subscriptions, entitlements, payments, and media storage.',
-      'Integrated Chapa and S3-compatible object storage.',
+      'Contributed to the Flutter app.',
     ],
     metrics: ['5K+ downloads'],
     link: 'https://play.google.com/store/apps/details?id=com.inayarecords.song',
@@ -156,27 +152,25 @@ export const projects: Project[] = [
   {
     id: 'rms',
     title: 'RMS - Real Estate Management System',
-    description: 'Property and real estate operations system covering inventory, customers, leads, brokerage, bookings, sales, and finances.',
+    description: 'Developed Sky Link’s property, customer, lead, brokerage, bookings, sales, and financial workflows.',
     tags: ['NestJS', 'Angular', 'TypeScript', 'PostgreSQL', 'TypeORM', 'Socket.IO', 'Docker'],
     image: '/rms.png',
     role: 'Full-Stack Developer',
-    context: 'Sky Link Technologies PLC project',
+    context: 'Sky Link Technologies PLC',
     highlights: [
       'Implemented reporting, notifications, role-based permissions, and approval workflows.',
-      'Built backend services and the administrative frontend.',
     ],
   },
   {
     id: 'bms',
     title: 'BMS - Building Management System',
-    description: 'Building management product independently developed, then sold to Sky Link Technologies PLC.',
+    description: 'Independently designed and developed the updated BMS backend and React admin app, including modular services, authentication, and background processing.',
     tags: ['NestJS', 'React', 'TypeScript', 'PostgreSQL', 'Redis', 'Docker'],
     image: '/bms.png',
     role: 'Independent Product Developer',
-    context: 'Independently developed and sold to Sky Link Technologies PLC',
+    context: 'Developed in personal time & sold to Sky Link Technologies PLC',
     highlights: [
-      'Designed and developed the backend API and React administrative frontend.',
-      'Implemented the system architecture and core building management functionality.',
+      'Developed in personal time and sold to Sky Link Technologies PLC.',
     ],
   },
   {
@@ -237,7 +231,7 @@ export const skillCategories = {
   'DevOps & Infrastructure': ['Docker', 'Docker Compose', 'Linux', 'Nginx', 'GitHub Actions', 'GitLab CI/CD', 'VPS deployment'],
   'Integrations & Real-Time Systems': ['Chapa', 'Stripe', 'Socket.IO', 'WebRTC', 'Firebase Cloud Messaging'],
   'Cloud & Media Services': ['Cloudflare R2', 'Cloudflare DNS and Security', 'Bunny.net', 'Cloudinary'],
-  'Development Practices': ['Agile', 'Scrum', 'Code review', 'API documentation', 'Technical documentation'],
+  'Development Practices': ['Agile', 'Scrum', 'Code Review', 'API Documentation', 'Technical Documentation'],
 }
 
 export const allSkills = [
@@ -247,7 +241,7 @@ export const allSkills = [
 
 export const education = {
   school: 'Adama Science and Technology University',
-  degree: 'BSc in Software Engineering',
+  degree: 'Bachelor of Science in Software Engineering',
   location: 'Adama, Ethiopia',
-  graduation: 'June 2025',
+  graduation: 'June 19, 2025',
 }

@@ -1,54 +1,77 @@
 'use client'
 
-import { allSkills, skillCategories } from '@/lib/portfolio-data'
+import {
+  Cloud,
+  Code2,
+  Container,
+  Database,
+  GitBranch,
+  Layout,
+  Server,
+  Smartphone,
+  Webhook,
+  Workflow,
+  type LucideIcon,
+} from 'lucide-react'
+import { skillCategories } from '@/lib/portfolio-data'
+
+const categoryIcons: Record<string, LucideIcon> = {
+  Languages: Code2,
+  'Backend & APIs': Server,
+  Frontend: Layout,
+  'Mobile Development': Smartphone,
+  'Databases & Caching': Database,
+  'Architecture & Processing': Workflow,
+  'DevOps & Infrastructure': Container,
+  'Integrations & Real-Time Systems': Webhook,
+  'Cloud & Media Services': Cloud,
+  'Development Practices': GitBranch,
+}
 
 export function SkillsSection() {
-  const skillIcons: Record<string, string> = {
-    NestJS: '◆', 'Node.js': '●', TypeScript: 'TS', PostgreSQL: '◉', Laravel: '◆',
-    React: '⚛', Flutter: '▣', Docker: '▦', Redis: '◆', Angular: '◈',
-    'ASP.NET Core': '.NET', BullMQ: '↗',
-  }
-
   return (
-    <section className="py-24 px-8" id="skills">
+    <section className="py-24 px-6 md:px-8 border-t border-white/[0.05] scroll-mt-20" id="skills">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-on-surface mb-4" style={{ fontFamily: 'Manrope, sans-serif' }}>
-            <span className="text-primary">05.</span> Technical Skills
+        <div className="mb-14">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-teal-400 mb-3">
+            05 / Skills
+          </p>
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-slate-50 tracking-tight">
+            Technical Stack
           </h2>
-          <p className="text-on-surface-variant max-w-xl mx-auto">
-            Backend, frontend, mobile, data, infrastructure, and integration technologies used across my projects.
+          <p className="text-slate-400 mt-3 max-w-2xl">
+            Backend, frontend, mobile, data, infrastructure, and integration technologies used in production.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {allSkills.map((name) => (
-            <div
-              key={name}
-              className="bg-surface-container-high p-4 rounded-xl flex items-center gap-3 border border-outline-variant/10 hover:border-primary/30 transition-colors"
-            >
-              <span className="text-xl font-bold text-primary" aria-hidden="true">{skillIcons[name] ?? '•'}</span>
-              <span className="text-sm font-label uppercase tracking-widest text-on-surface">{name}</span>
-            </div>
-          ))}
-        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {Object.entries(skillCategories).map(([category, skills]) => {
+            const Icon = categoryIcons[category] ?? Code2
+            return (
+              <div
+                key={category}
+                className="group rounded-2xl bg-[#111827]/70 border border-white/[0.07] hover:border-teal-500/30 p-6 transition-all duration-300"
+              >
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-400">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-base font-bold text-slate-100">{category}</h3>
+                </div>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {Object.entries(skillCategories).map(([category, skills]) => (
-            <div key={category} className="bg-surface-container/60 backdrop-blur-md p-8 rounded-xl border border-outline-variant/10 hover:border-primary/20 transition-colors">
-              <h3 className="text-xl font-bold text-primary mb-6">{category}</h3>
-              <div className="flex flex-wrap gap-3">
-                {skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-3 py-1.5 bg-primary/10 text-primary rounded-lg text-sm font-medium hover:bg-primary/20 transition-colors"
-                  >
-                    {skill}
-                  </span>
-                ))}
+                <div className="flex flex-wrap gap-2">
+                  {skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-xs font-mono text-slate-300 group-hover:border-white/[0.12] hover:!border-teal-400/40 hover:!text-teal-300 transition-colors"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>
