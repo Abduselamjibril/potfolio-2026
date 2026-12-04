@@ -128,7 +128,7 @@ export function HeroSection() {
         </div>
 
         {/* ---------- portrait ---------- */}
-        <Reveal variant="scale" delay={350} className="relative flex justify-center lg:col-span-5 lg:-mt-6 xl:-mt-8">
+        <Reveal variant="scale" delay={350} className="relative flex justify-center lg:col-span-5 lg:mt-4 xl:mt-6">
           <div className="relative w-full max-w-[440px]">
             <div className="relative aspect-[3/4]">
               {/* clean arch backdrop */}
