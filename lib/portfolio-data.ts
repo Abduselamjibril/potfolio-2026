@@ -13,6 +13,7 @@ export interface Project {
   status?: string
   statusTone?: 'amber' | 'muted'
   type?: 'featured' | 'additional'
+  category?: string
 }
 
 export interface Experience {
@@ -91,10 +92,11 @@ export const experiences: Experience[] = [
 export const projects: Project[] = [
   {
     id: 'minber',
+    category: 'Super App',
     title: 'Minber TV - Multi-Service Media Super App',
     description: 'Independently developed the backend for a media and community platform covering media services, event ticketing, donations, advertising, quizzes, and Islamic finance tools.',
     tags: ['NestJS', 'TypeScript', 'PostgreSQL', 'TypeORM', 'Redis', 'Docker'],
-    image: '/minber-tv.jpg',
+    image: '/projects/minber-tv.webp',
     role: 'Backend Developer',
     context: 'Sky Link Technologies PLC',
     highlights: [
@@ -106,10 +108,11 @@ export const projects: Project[] = [
   },
   {
     id: 'alfaruq',
+    category: 'Video Streaming',
     title: 'Alfaruq App - Streaming & Media Platform',
     description: 'Independently developed the backend API and admin web app for movies, series, documentaries, news, and Quran content.',
     tags: ['NestJS', 'TypeScript', 'PostgreSQL', 'TypeORM', 'React', 'Docker'],
-    image: '/alfaruk.jpg',
+    image: '/projects/alfaruk.webp',
     role: 'Backend & Admin Developer',
     context: 'Sky Link Technologies PLC',
     highlights: [
@@ -121,10 +124,11 @@ export const projects: Project[] = [
   },
   {
     id: 'basirah',
+    category: 'E-Learning',
     title: 'Basirah - Islamic Learning & Media Platform',
     description: 'Built major backend, admin, and Flutter features for audio/video content, learning progress sync, discovery, and user management.',
     tags: ['Laravel', 'PHP', 'React', 'Flutter', 'Firebase', 'Chapa', 'Stripe'],
-    image: '/basirah tv.png',
+    image: '/projects/basirah-tv.webp',
     role: 'Full-Stack & Flutter Developer',
     context: 'Sky Link Technologies PLC',
     highlights: [
@@ -136,13 +140,15 @@ export const projects: Project[] = [
   },
   {
     id: 'inaya',
-    title: 'iNaya Records - Digital Records & Media Platform',
-    description: 'Independently developed the backend and admin platform for catalog, authentication, subscriptions, entitlements, payments, and S3-compatible media storage.',
-    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'Chapa'],
-    image: '/inaya-records.jpg',
+    title: 'iNaya Records - Audio Streaming Platform',
+    description: 'Independently developed the backend API and admin web app for an Islamic audio streaming platform: Menzuma, Neshida, Madih, and Hadra from Ethiopia’s spiritual artists.',
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'Chapa', 'Flutter'],
+    image: '/projects/inaya-records.webp',
+    category: 'Audio Streaming',
     role: 'Backend & Admin Developer',
     context: 'Sky Link Technologies PLC',
     highlights: [
+      'Implemented artist & album catalog, audio streaming delivery, playlists, subscriptions, entitlements, Chapa payments, and S3-compatible media storage.',
       'Contributed to the Flutter app.',
     ],
     metrics: ['5K+ downloads'],
@@ -151,10 +157,11 @@ export const projects: Project[] = [
   },
   {
     id: 'rms',
+    category: 'Web Platform',
     title: 'RMS - Real Estate Management System',
     description: 'Developed Sky Link’s property, customer, lead, brokerage, bookings, sales, and financial workflows.',
     tags: ['NestJS', 'Angular', 'TypeScript', 'PostgreSQL', 'TypeORM', 'Socket.IO', 'Docker'],
-    image: '/rms.png',
+    image: '/projects/rms.webp',
     role: 'Full-Stack Developer',
     context: 'Sky Link Technologies PLC',
     highlights: [
@@ -163,10 +170,11 @@ export const projects: Project[] = [
   },
   {
     id: 'bms',
+    category: 'Web Platform',
     title: 'BMS - Building Management System',
     description: 'Independently designed and developed the updated BMS backend and React admin app, including modular services, authentication, and background processing.',
     tags: ['NestJS', 'React', 'TypeScript', 'PostgreSQL', 'Redis', 'Docker'],
-    image: '/bms.png',
+    image: '/projects/bms.webp',
     role: 'Independent Product Developer',
     context: 'Developed in personal time & sold to Sky Link Technologies PLC',
     highlights: [
@@ -175,10 +183,11 @@ export const projects: Project[] = [
   },
   {
     id: 'cafe',
+    category: 'POS System',
     title: 'Cafe Management System',
     description: 'Full-stack cafe operations system developed for a private client.',
     tags: ['Laravel', 'PHP', 'React', 'MySQL', 'Node.js'],
-    image: '/cafe-arigato.png',
+    image: '/projects/cafe-arigato.webp',
     role: 'Independent Full-Stack Developer',
     context: 'Private client',
     highlights: [
@@ -189,10 +198,11 @@ export const projects: Project[] = [
   },
   {
     id: 'hobbe',
+    category: 'Mobile App',
     title: 'HOBBE Event Management System',
     description: 'Flutter event management and ticketing project with event, communication, and live-streaming features.',
     tags: ['Flutter', 'Supabase', 'Socket.IO', 'Firebase', 'WebRTC'],
-    image: '/hobee.jpeg',
+    image: '/projects/hobee.webp',
     role: 'Flutter Developer',
     context: 'Additional project',
     highlights: [
@@ -205,10 +215,11 @@ export const projects: Project[] = [
   },
   {
     id: 'diabetic',
+    category: 'HealthTech · ML',
     title: 'Diabetic Aid - Graduation Capstone',
     description: 'Academic project exploring Type 2 diabetes management with a Flutter app and a Python machine-learning risk prediction model.',
     tags: ['Flutter', 'Python', 'Scikit-learn', 'Node.js', 'Socket.IO'],
-    image: '/diabatic aid.jpg',
+    image: '/projects/diabetic-aid.webp',
     role: 'Full-Stack & ML Developer',
     context: 'University graduation capstone',
     highlights: [

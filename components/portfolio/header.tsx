@@ -1,115 +1,222 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { Download, Menu, X } from 'lucide-react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { ArrowUpRight, FileText, Menu, X } from 'lucide-react'
+import { Magnetic } from '@/components/fx/magnetic'
+import { ThemeToggle } from '@/components/fx/theme-toggle'
+import { GithubIcon, LinkedinIcon, LINKS } from '@/components/fx/icons'
+import { useResume } from './resume-viewer'
+import { cn } from '@/lib/utils'
 
 const navigation = [
+  ['Home', '#hero'],
   ['About', '#about'],
-  ['Experience', '#experience'],
+  ['Work', '#work'],
   ['Projects', '#projects'],
-  ['Education', '#education'],
+  ['Experience', '#experience'],
   ['Skills', '#skills'],
   ['Contact', '#contact'],
 ] as const
 
 export function Header() {
+  const { open: openResume } = useResume()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState('')
+  const navRef = useRef<HTMLDivElement>(null)
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null)
 
+  // glass on scroll + hide on scroll down / show on scroll up
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16)
-    onScroll()
+    let raf = 0
+    let isScrolled: boolean | null = null
+    // the header always stays visible; it only switches to its glass style once you scroll
+    const update = () => {
+      raf = 0
+      const s = window.scrollY > 24
+      if (s !== isScrolled) setScrolled((isScrolled = s))
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
+  // scroll-spy: the active link is the last section whose top has passed 40% of the viewport
+  useEffect(() => {
+    const sections = navigation
+      .map(([, href]) => document.getElementById(href.slice(1)))
+      .filter((el): el is HTMLElement => Boolean(el))
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const line = window.innerHeight * 0.4
+      let current = sections[0]
+      for (const el of sections) if (el.getBoundingClientRect().top <= line) current = el
+      // bottom of the page: highlight the last section (contact)
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1]
+      setActive(`#${current.id}`)
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  // sliding active pill
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    const link = nav?.querySelector<HTMLAnchorElement>(`a[href="${active}"]`)
+    setPill(link ? { left: link.offsetLeft, width: link.offsetWidth } : null)
+  }, [active])
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
+
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#090D16]/85 backdrop-blur-xl border-b border-white/[0.08] shadow-lg shadow-black/20'
-          : 'bg-[#090D16]/40 backdrop-blur-md border-b border-transparent'
-      }`}
-    >
-      <nav
-        className="max-w-7xl mx-auto px-6 md:px-8 flex justify-between items-center h-16 md:h-20"
-        aria-label="Main navigation"
+    <>
+      <header
+        className={cn(
+          'fixed inset-x-0 top-0 z-[100] px-3 pt-3 md:px-6 md:pt-4',
+        )}
       >
-        <a
-          href="#hero"
-          className="flex items-center gap-3 group"
-          onClick={() => setMenuOpen(false)}
+        <nav
+          aria-label="Main navigation"
+          className={cn(
+            'mx-auto flex h-16 max-w-7xl items-center justify-between rounded-full px-3 pl-4 transition-all duration-500 md:px-4 md:pl-5',
+            scrolled || menuOpen ? 'glass-blur' : 'border border-transparent',
+          )}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-500/10 border border-teal-500/25 text-teal-400 font-mono text-sm font-bold tracking-tight group-hover:bg-teal-500/20 group-hover:border-teal-400/40 transition-colors">
-            AJ
-          </span>
-          <span className="font-display text-base md:text-lg font-bold tracking-tight text-slate-100 group-hover:text-teal-300 transition-colors">
-            Abduselam Jibril
-          </span>
-        </a>
-
-        <div className="hidden md:flex items-center gap-1">
-          {navigation.map(([label, href]) => (
-            <a
-              key={href}
-              href={href}
-              className="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] transition-colors"
-            >
-              {label}
-            </a>
-          ))}
-          <a
-            href="/Abduselam_Ahmed_CV.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-[#090D16] font-semibold text-sm transition-all duration-200 shadow-sm shadow-teal-500/20"
-          >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Resume</span>
+          <a href="#hero" className="group flex items-center gap-2.5" onClick={() => setMenuOpen(false)}>
+            <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-brand to-brand-2 font-display text-sm font-extrabold text-white shadow-[0_6px_20px_-6px_var(--glow)] transition-transform duration-500 group-hover:rotate-[-8deg]">
+              AJ
+            </span>
+            <span className="hidden font-display text-[15px] font-bold tracking-tight text-fg sm:block">
+              Abduselam<span className="text-brand">.</span>
+            </span>
           </a>
-        </div>
 
-        <button
-          className="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-xl text-slate-300 hover:text-white hover:bg-white/[0.06] border border-white/[0.08] transition-colors"
-          type="button"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
-        </button>
-      </nav>
-
-      {menuOpen && (
-        <div
-          id="mobile-navigation"
-          className="md:hidden border-t border-white/[0.08] bg-[#090D16]/95 backdrop-blur-xl px-6 py-4 shadow-2xl"
-        >
-          <div className="max-w-7xl mx-auto flex flex-col gap-1">
+          <div ref={navRef} className="relative hidden items-center rounded-full border border-line bg-panel p-1 lg:flex">
+            {pill && (
+              <span
+                aria-hidden="true"
+                className="absolute top-1 h-[calc(100%-8px)] rounded-full bg-fg transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{ left: pill.left, width: pill.width }}
+              />
+            )}
             {navigation.map(([label, href]) => (
               <a
                 key={href}
                 href={href}
-                onClick={() => setMenuOpen(false)}
-                className="rounded-xl px-3.5 py-3 text-sm font-medium text-slate-300 hover:bg-white/[0.05] hover:text-teal-300 transition-colors"
+                className={cn(
+                  'relative z-10 rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-300',
+                  active === href ? 'text-ink' : 'text-fg-muted hover:text-fg',
+                )}
               >
                 {label}
               </a>
             ))}
-            <a
-              href="/Abduselam_Ahmed_CV.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-teal-500 px-4 py-3 text-sm font-semibold text-[#090D16] hover:bg-teal-400 transition-colors"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download Resume</span>
-            </a>
           </div>
+
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Magnetic className="hidden sm:inline-flex">
+              <button
+                type="button"
+                onClick={openResume}
+                className="group inline-flex h-10 items-center gap-2 rounded-full bg-brand px-4 text-[13px] font-semibold text-brand-fg shadow-[0_8px_24px_-10px_var(--glow)]"
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                <span className="roll">
+                  <span>Resume</span>
+                  <span aria-hidden="true">Preview</span>
+                </span>
+              </button>
+            </Magnetic>
+            <button
+              type="button"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-panel text-fg lg:hidden"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {/* mobile full-screen menu */}
+      <div
+        id="mobile-navigation"
+        className={cn(
+          'fixed inset-0 z-[95] flex flex-col bg-ink px-6 pb-10 pt-28 transition-[clip-path,visibility] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] lg:hidden',
+          menuOpen ? 'visible [clip-path:circle(150%_at_100%_0)]' : 'pointer-events-none invisible [clip-path:circle(0%_at_100%_0)]',
+        )}
+        aria-hidden={!menuOpen}
+      >
+        <ul className="flex flex-col gap-1">
+          {navigation.map(([label, href], i) => (
+            <li
+              key={href}
+              className="overflow-hidden"
+            >
+              <a
+                href={href}
+                tabIndex={menuOpen ? 0 : -1}
+                onClick={() => setMenuOpen(false)}
+                className={cn(
+                  'flex items-center justify-between border-b border-line py-4 font-display text-4xl font-bold text-fg transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                  menuOpen ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0',
+                )}
+                style={{ transitionDelay: menuOpen ? `${150 + i * 60}ms` : '0ms' }}
+              >
+                <span>
+                  <span className="mr-3 font-mono text-xs text-brand">0{i + 1}</span>
+                  {label}
+                </span>
+                <ArrowUpRight className="h-6 w-6 text-fg-dim" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-auto flex items-center justify-between gap-3">
+          <button
+            type="button"
+            tabIndex={menuOpen ? 0 : -1}
+            onClick={() => {
+              setMenuOpen(false)
+              openResume()
+            }}
+            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-brand font-semibold text-brand-fg"
+          >
+            <FileText className="h-4 w-4" aria-hidden="true" /> View Resume
+          </button>
+          <a href={LINKS.github} target="_blank" rel="noopener noreferrer" tabIndex={menuOpen ? 0 : -1} aria-label="GitHub" className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-fg">
+            <GithubIcon className="h-5 w-5" />
+          </a>
+          <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" tabIndex={menuOpen ? 0 : -1} aria-label="LinkedIn" className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-fg">
+            <LinkedinIcon className="h-5 w-5" />
+          </a>
         </div>
-      )}
-    </header>
+      </div>
+    </>
   )
 }

@@ -1,16 +1,20 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowUpRight, TrendingUp, X, ZoomIn, ZoomOut } from 'lucide-react'
+import { ArrowUpRight, Maximize2, TrendingUp, X, ZoomIn, ZoomOut } from 'lucide-react'
+import { Reveal } from '@/components/fx/reveal'
+import { Magnetic } from '@/components/fx/magnetic'
 import { projects, type Project } from '@/lib/portfolio-data'
+import { cn } from '@/lib/utils'
+import { SectionHeading } from './section-heading'
 
 type FilterKey = 'all' | 'backend' | 'fullstack' | 'mobile'
 
 const filters: { key: FilterKey; label: string }[] = [
-  { key: 'all', label: 'All Projects' },
+  { key: 'all', label: 'All' },
   { key: 'backend', label: 'Backend & APIs' },
   { key: 'fullstack', label: 'Full-Stack' },
-  { key: 'mobile', label: 'Mobile & Flutter' },
+  { key: 'mobile', label: 'Mobile' },
 ]
 
 function matchesFilter(project: Project, filter: FilterKey): boolean {
@@ -23,286 +27,211 @@ function matchesFilter(project: Project, filter: FilterKey): boolean {
   return true
 }
 
-function ProjectCard({ project }: { project: Project }) {
-  const [imageFailed, setImageFailed] = useState(false)
-  const [imageOpen, setImageOpen] = useState(false)
+function Lightbox({ project, onClose }: { project: Project; onClose: () => void }) {
   const [zoom, setZoom] = useState(1)
-  const viewerRef = useRef<HTMLDivElement>(null)
-  const initials = project.id.toUpperCase().slice(0, 3)
+  const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (!imageOpen) return
-
-    viewerRef.current?.focus()
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setImageOpen(false)
+    ref.current?.focus()
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === '+' || e.key === '=') setZoom((z) => Math.min(3, z + 0.5))
+      if (e.key === '-') setZoom((z) => Math.max(1, z - 0.5))
     }
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [imageOpen])
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [onClose])
 
   return (
-    <article className="group relative rounded-2xl bg-[#111827]/75 border border-white/[0.08] hover:border-teal-500/35 transition-all duration-300 hover:shadow-[0_12px_40px_-15px_rgba(20,184,166,0.2)] flex flex-col overflow-hidden">
-      {project.image && !imageFailed ? (
-        <div className="relative aspect-[16/10] bg-gradient-to-br from-[#0B1120] to-[#131C2E] border-b border-white/[0.06] p-3">
-          <button
-            type="button"
-            className="relative h-full w-full cursor-zoom-in rounded-xl overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-400"
-            aria-label={`Open and zoom ${project.title} image`}
-            onClick={() => {
-              setZoom(1)
-              setImageOpen(true)
-            }}
-          >
-            <img
-              className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-              alt={`${project.title} project preview`}
-              src={project.image}
-              loading="lazy"
-              onError={() => setImageFailed(true)}
-            />
-            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#090D16]/80 border border-white/10 text-[11px] font-medium text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm">
-              <ZoomIn className="h-3.5 w-3.5 text-teal-400" aria-hidden="true" />
-              <span>Preview</span>
-            </span>
-          </button>
-        </div>
-      ) : (
-        <div
-          role="img"
-          aria-label={`${project.title} image placeholder`}
-          className="aspect-[16/10] bg-gradient-to-br from-[#0B1120] via-[#111827] to-teal-950/50 border-b border-white/[0.06] flex items-center justify-center"
+    <div
+      ref={ref}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${project.title} image viewer`}
+      tabIndex={-1}
+      className="fixed inset-0 z-[250] flex flex-col bg-black/90 p-4 backdrop-blur-xl focus:outline-none md:p-8"
+      style={{ animation: 'fade-in 0.3s ease both' }}
+      onClick={onClose}
+    >
+      <div className="mb-4 flex items-center justify-between gap-4 text-white" onClick={(e) => e.stopPropagation()}>
+        <h2 className="truncate text-base font-semibold md:text-lg">{project.title}</h2>
+        <button
+          type="button"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-all hover:rotate-90 hover:bg-white/20"
+          aria-label="Close image viewer"
+          onClick={onClose}
         >
-          <span className="font-mono text-4xl font-bold tracking-widest text-teal-400/40" aria-hidden="true">
-            {initials}
-          </span>
-        </div>
-      )}
+          <X className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </div>
+      <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto" onClick={(e) => e.stopPropagation()}>
+        <img
+          src={project.image}
+          alt={`${project.title} enlarged preview`}
+          className="max-h-[78vh] max-w-[95vw] rounded-xl object-contain transition-transform duration-300"
+          style={{ transform: `scale(${zoom})`, animation: 'modal-in 0.5s cubic-bezier(0.16,1,0.3,1) both' }}
+        />
+      </div>
+      <div className="mt-4 flex items-center justify-center gap-2 text-white" onClick={(e) => e.stopPropagation()}>
+        <button type="button" aria-label="Zoom out" disabled={zoom <= 1} onClick={() => setZoom((z) => Math.max(1, z - 0.5))} className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-40">
+          <ZoomOut className="h-4 w-4" aria-hidden="true" />
+        </button>
+        <button type="button" aria-label="Reset zoom" onClick={() => setZoom(1)} className="min-w-16 rounded-full bg-white/10 px-3 py-2 font-mono text-xs hover:bg-white/20">
+          {Math.round(zoom * 100)}%
+        </button>
+        <button type="button" aria-label="Zoom in" disabled={zoom >= 3} onClick={() => setZoom((z) => Math.min(3, z + 0.5))} className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-40">
+          <ZoomIn className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  )
+}
 
-      {imageOpen && project.image && !imageFailed && (
-        <div
-          ref={viewerRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${project.title} image viewer`}
-          tabIndex={-1}
-          className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex flex-col p-4 md:p-8 focus:outline-none"
-          onClick={() => setImageOpen(false)}
-        >
-          <div
-            className="flex items-center justify-between gap-4 text-slate-100 mb-4"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <h2 className="font-display text-base md:text-lg font-semibold truncate">{project.title}</h2>
-            <button
-              type="button"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-sm font-medium hover:bg-white/20 transition-colors"
-              aria-label="Close image viewer"
-              onClick={() => setImageOpen(false)}
-            >
-              <span>Close</span>
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-          <div
-            className="min-h-0 flex-1 overflow-auto flex items-center justify-center"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <img
-              src={project.image}
-              alt={`${project.title} enlarged project image`}
-              className="max-h-[75vh] max-w-[95vw] object-contain transition-transform duration-200 rounded-lg"
-              style={{ transform: `scale(${zoom})` }}
-            />
-          </div>
-          <div
-            className="flex items-center justify-center gap-2 text-slate-100 mt-4"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-40 transition-colors"
-              aria-label="Zoom out"
-              disabled={zoom <= 1}
-              onClick={() => setZoom((value) => Math.max(1, value - 0.5))}
-            >
-              <ZoomOut className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className="min-w-16 rounded-xl bg-white/10 px-3 py-2 font-mono text-xs hover:bg-white/20 transition-colors"
-              aria-label="Reset zoom"
-              onClick={() => setZoom(1)}
-            >
-              {Math.round(zoom * 100)}%
-            </button>
-            <button
-              type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-40 transition-colors"
-              aria-label="Zoom in"
-              disabled={zoom >= 3}
-              onClick={() => setZoom((value) => Math.min(3, value + 0.5))}
-            >
-              <ZoomIn className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      )}
+function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
+  const [failed, setFailed] = useState(false)
+  const [name, kind] = project.title.split(' - ')
 
-      <div className="p-6 flex-1 flex flex-col">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span className="text-xs font-medium text-teal-400">
-            {project.role}
-          </span>
-          {project.status && (
-            <span
-              className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium ${
-                project.statusTone === 'amber'
-                  ? 'bg-amber-500/10 text-amber-300 border border-amber-500/20'
-                  : 'bg-slate-500/15 text-slate-300 border border-white/10'
-              }`}
-            >
-              {project.status}
-            </span>
+  return (
+    <Reveal delay={(index % 3) * 100} className="h-full">
+      <article className="spot group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-panel transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_-22px_var(--glow)]">
+        <div className="relative m-2 aspect-[16/11] overflow-hidden rounded-[1.35rem] bg-ink-2">
+          {project.image && !failed ? (
+            <button type="button" onClick={onOpen} aria-label={`Open ${project.title} preview`} className="relative block h-full w-full cursor-zoom-in">
+              {/* blurred fill so full mockups fit without cropping */}
+              <img src={project.image.replace(/\.webp$/, '-bg.webp')} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-70" />
+              <img
+                src={project.image}
+                alt={`${project.title} preview`}
+                loading="lazy"
+                decoding="async"
+                onError={() => setFailed(true)}
+                className="relative h-full w-full object-contain transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.06]"
+              />
+            </button>
+          ) : (
+            <div className="flex h-full items-center justify-center bg-gradient-to-br from-brand/20 to-brand-2/10">
+              <span className="font-display text-5xl font-black text-brand/40">{project.id.slice(0, 3).toUpperCase()}</span>
+            </div>
           )}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+          <div className="pointer-events-none absolute left-3 top-3 flex gap-1.5">
+            {project.category && (
+              <span className="rounded-full bg-brand px-3 py-1 text-[11px] font-semibold text-brand-fg shadow">{project.category}</span>
+            )}
+            {project.status && (
+              <span className={cn('rounded-full px-3 py-1 text-[11px] font-semibold shadow', project.statusTone === 'amber' ? 'bg-amber-400/90 text-amber-950' : 'bg-white/80 text-neutral-800')}>
+                {project.status}
+              </span>
+            )}
+          </div>
+          <span className="pointer-events-none absolute right-3 top-3 flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-white/90 text-neutral-900 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+            <Maximize2 className="h-4 w-4" aria-hidden="true" />
+          </span>
         </div>
 
-        <h3 className="font-display text-lg md:text-xl font-bold text-slate-100 mb-2 group-hover:text-teal-300 transition-colors">
-          {project.title}
-        </h3>
+        <div className="flex flex-1 flex-col p-5 pt-3 md:p-6 md:pt-4">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-fg-dim">
+            {project.role} · {project.context}
+          </p>
+          <h3 className="mt-2 text-xl font-bold leading-tight text-fg">
+            {name}
+            {kind && <span className="mt-0.5 block text-sm font-medium text-fg-muted">{kind}</span>}
+          </h3>
+          <p className="mt-3 text-sm leading-relaxed text-fg-muted">{project.description}</p>
+          {project.highlights[0] && (
+            <p className="mt-3 border-l-2 border-brand/50 pl-3 text-[13px] leading-relaxed text-fg-muted">{project.highlights[0]}</p>
+          )}
 
-        <p className="text-slate-400 text-sm mb-4 leading-relaxed">
-          {project.description}
-        </p>
-
-        <ul className="space-y-1.5 mb-5">
-          {project.highlights.map((highlight) => (
-            <li key={highlight} className="text-slate-400 text-xs md:text-sm leading-relaxed flex gap-2">
-              <span className="text-teal-400 shrink-0" aria-hidden="true">—</span>
-              <span>{highlight}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-auto space-y-4">
           {project.metrics && (
-            <div className="flex flex-wrap gap-2">
-              {project.metrics.map((metric) => (
-                <span
-                  key={metric}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-teal-500/10 border border-teal-500/20 px-2.5 py-1 text-xs font-medium text-teal-300"
-                >
-                  <TrendingUp className="h-3.5 w-3.5 text-teal-400" aria-hidden="true" />
-                  <span>{metric}</span>
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {project.metrics.map((m) => (
+                <span key={m} className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                  <TrendingUp className="h-3 w-3" aria-hidden="true" /> {m}
                 </span>
               ))}
             </div>
           )}
 
-          <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/[0.06]">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-2.5 py-1 text-[11px] font-mono bg-white/[0.04] border border-white/[0.07] text-slate-300 rounded-md"
-              >
-                {tag}
-              </span>
-            ))}
+          <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+            <div className="flex flex-wrap gap-1.5">
+              {project.tags.slice(0, 4).map((t) => (
+                <span key={t} className="rounded-md border border-line px-2 py-0.5 font-mono text-[10.5px] text-fg-muted">
+                  {t}
+                </span>
+              ))}
+              {project.tags.length > 4 && <span className="px-1 font-mono text-[10.5px] text-fg-dim">+{project.tags.length - 4}</span>}
+            </div>
+            {project.link ? (
+              <Magnetic strength={0.5}>
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={project.linkLabel ?? `Open ${name}`}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-fg transition-all duration-300 hover:rotate-45 hover:border-brand hover:bg-brand hover:text-brand-fg"
+                >
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </Magnetic>
+            ) : null}
           </div>
-
-          {project.link && (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-teal-400 hover:text-teal-300 text-sm font-semibold transition-colors pt-1"
-            >
-              <span>{project.linkLabel ?? 'View project'}</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          )}
         </div>
-      </div>
-    </article>
+      </article>
+    </Reveal>
   )
 }
 
 export function ProjectsSection() {
-  const [activeFilter, setActiveFilter] = useState<FilterKey>('all')
-
-  const featuredProjects = useMemo(
-    () => projects.filter((p) => p.type !== 'additional' && matchesFilter(p, activeFilter)),
-    [activeFilter]
-  )
-  const additionalProjects = useMemo(
-    () => projects.filter((p) => p.type === 'additional' && matchesFilter(p, activeFilter)),
-    [activeFilter]
-  )
+  const [filter, setFilter] = useState<FilterKey>('all')
+  const [open, setOpen] = useState<Project | null>(null)
+  const visible = useMemo(() => projects.filter((p) => matchesFilter(p, filter)), [filter])
 
   return (
-    <section className="py-24 px-6 md:px-8 border-t border-white/[0.05] scroll-mt-20" id="projects">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-teal-400 mb-3">
-              03 / Projects
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-slate-50 tracking-tight">
-              Selected Work
-            </h2>
-            <p className="text-slate-400 mt-3 max-w-2xl">
-              Production backend, full-stack, and mobile systems across media, real estate, building management, and hospitality.
-            </p>
-          </div>
-
-          <div
-            className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-[#111827]/80 border border-white/[0.07]"
-            role="tablist"
-            aria-label="Filter projects by category"
-          >
-            {filters.map((filter) => {
-              const isActive = activeFilter === filter.key
-              return (
+    <section id="projects" className="relative px-5 py-28 md:px-8 md:py-36">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeading
+          index="03"
+          eyebrow="Featured projects"
+          title={
+            <>
+              Selected <em>work.</em>
+            </>
+          }
+          description="Production platforms, admin systems and apps, from media streaming to real estate and hospitality."
+          aside={
+            <div className="flex flex-wrap gap-1 rounded-full border border-line bg-panel p-1" role="tablist" aria-label="Filter projects">
+              {filters.map((f) => (
                 <button
-                  key={filter.key}
+                  key={f.key}
                   type="button"
                   role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveFilter(filter.key)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                    isActive
-                      ? 'bg-teal-500 text-[#090D16] font-semibold shadow-sm'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'
-                  }`}
+                  aria-selected={filter === f.key}
+                  onClick={() => setFilter(f.key)}
+                  className={cn(
+                    'rounded-full px-4 py-2 text-xs font-medium transition-all duration-300',
+                    filter === f.key ? 'bg-fg text-ink shadow' : 'text-fg-muted hover:text-fg',
+                  )}
                 >
-                  {filter.label}
+                  {f.label}
+                  <span className="ml-1.5 opacity-50">{projects.filter((p) => matchesFilter(p, f.key)).length}</span>
                 </button>
-              )
-            })}
-          </div>
-        </div>
-
-        {featuredProjects.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
-        )}
-
-        {additionalProjects.length > 0 && (
-          <div className="mt-16">
-            <h3 className="font-display text-xl md:text-2xl font-bold text-slate-200 mb-6">
-              Additional Projects
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {additionalProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
               ))}
             </div>
-          </div>
-        )}
+          }
+        />
+
+        <div key={filter} className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {visible.map((p, i) => (
+            <ProjectCard key={p.id} project={p} index={i} onOpen={() => setOpen(p)} />
+          ))}
+        </div>
       </div>
+      {open && <Lightbox project={open} onClose={() => setOpen(null)} />}
     </section>
   )
 }

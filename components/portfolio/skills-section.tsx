@@ -1,5 +1,3 @@
-'use client'
-
 import {
   Cloud,
   Code2,
@@ -13,7 +11,11 @@ import {
   Workflow,
   type LucideIcon,
 } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import { Reveal } from '@/components/fx/reveal'
+import { TechIcon } from '@/components/fx/tech-icon'
 import { skillCategories } from '@/lib/portfolio-data'
+import { SectionHeading } from './section-heading'
 
 const categoryIcons: Record<string, LucideIcon> = {
   Languages: Code2,
@@ -28,51 +30,100 @@ const categoryIcons: Record<string, LucideIcon> = {
   'Development Practices': GitBranch,
 }
 
+/** Logo marquee rows: the tools with real brand logos, deduplicated */
+const featured = [
+  'TypeScript', 'NestJS', 'Node.js', 'Laravel', 'PHP', 'React', 'Next.js', 'Angular', 'Flutter', 'Dart',
+  'PostgreSQL', 'Redis', 'MySQL', 'MongoDB', 'Docker', 'Nginx', 'Linux', 'GitHub Actions',
+]
+const featured2 = [
+  'JavaScript', 'Python', 'ASP.NET Core', 'GraphQL', 'Redux', 'Tailwind CSS', 'Material UI', 'Firebase',
+  'Supabase', 'Socket.IO', 'WebRTC', 'Stripe', 'Cloudflare R2', 'Cloudinary', 'Bunny.net', 'GitLab CI/CD', 'API Documentation',
+]
+const label = (s: string) => (s === 'Cloudflare R2' ? 'Cloudflare' : s === 'API Documentation' ? 'Swagger' : s)
+
+/** Constant, slow speed on every screen: ~4.5s per tile regardless of row length. */
+function Row({ items, reverse }: { items: string[]; reverse?: boolean }) {
+  const doubled = [...items, ...items]
+  return (
+    <div className="marquee mask-fade-x flex overflow-hidden py-2">
+      <div
+        className={`marquee-track flex shrink-0 gap-3 pr-3 ${reverse ? 'animate-marquee-reverse' : 'animate-marquee'}`}
+        style={{ '--marquee-duration': `${items.length * 4.5}s` } as CSSProperties}
+      >
+        {doubled.map((s, i) => (
+          <div
+            key={i}
+            aria-hidden={i >= items.length}
+            className="flex items-center gap-3 whitespace-nowrap rounded-2xl border border-line bg-panel-solid/70 py-2.5 pl-2.5 pr-5 transition-colors hover:border-brand/60"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-ink/60">
+              <TechIcon name={s} className="h-5 w-5" />
+            </span>
+            <span className="text-sm font-semibold text-fg">{label(s)}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function SkillsSection() {
   return (
-    <section className="py-24 px-6 md:px-8 border-t border-white/[0.05] scroll-mt-20" id="skills">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-14">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-teal-400 mb-3">
-            05 / Skills
-          </p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-slate-50 tracking-tight">
-            Technical Stack
-          </h2>
-          <p className="text-slate-400 mt-3 max-w-2xl">
-            Backend, frontend, mobile, data, infrastructure, and integration technologies used in production.
-          </p>
+    <section id="skills" className="relative py-28 md:py-36">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <SectionHeading
+          index="05"
+          eyebrow="Tools I work with"
+          title={
+            <>
+              Technical <em>stack.</em>
+            </>
+          }
+          description="The backend, frontend, mobile, data, infrastructure and integration tools I use in production."
+        />
+      </div>
+
+      <Reveal variant="fade" className="mb-16 space-y-1">
+        <div data-anim className="space-y-1">
+        <Row items={featured} />
+        <Row items={featured2} reverse />
         </div>
+      </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {Object.entries(skillCategories).map(([category, skills]) => {
-            const Icon = categoryIcons[category] ?? Code2
-            return (
-              <div
-                key={category}
-                className="group rounded-2xl bg-[#111827]/70 border border-white/[0.07] hover:border-teal-500/30 p-6 transition-all duration-300"
-              >
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-400">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-display text-base font-bold text-slate-100">{category}</h3>
+      <div className="mx-auto grid max-w-7xl gap-4 px-5 md:grid-cols-2 md:px-8 lg:grid-cols-3">
+        {Object.entries(skillCategories).map(([category, skills], i) => {
+          const Icon = categoryIcons[category] ?? Code2
+          return (
+            <Reveal
+              key={category}
+              delay={(i % 3) * 80}
+              className={`spot glass group rounded-[1.5rem] p-6 ${i === 0 ? 'lg:col-span-2' : ''}`}
+            >
+              <div className="mb-5 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-brand-fg">
+                    <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-base font-bold text-fg">{category}</h3>
                 </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.07] text-xs font-mono text-slate-300 group-hover:border-white/[0.12] hover:!border-teal-400/40 hover:!text-teal-300 transition-colors"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+                <span className="font-mono text-xs text-fg-dim">{String(skills.length).padStart(2, '0')}</span>
               </div>
-            )
-          })}
-        </div>
+              <ul className="flex flex-wrap gap-2">
+                {skills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="flex items-center gap-2 rounded-xl border border-line bg-ink/40 py-1.5 pl-1.5 pr-3 text-[13px] font-medium text-fg-muted transition-colors hover:border-brand/60 hover:text-fg"
+                  >
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-panel-solid">
+                      <TechIcon name={skill} className="h-4 w-4" />
+                    </span>
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )
+        })}
       </div>
     </section>
   )
