@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { ArrowUpRight, Maximize2, TrendingUp, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { Reveal } from '@/components/fx/reveal'
 import { Magnetic } from '@/components/fx/magnetic'
@@ -47,7 +48,7 @@ function Lightbox({ project, onClose }: { project: Project; onClose: () => void 
     }
   }, [onClose])
 
-  return (
+  return createPortal(
     <div
       ref={ref}
       role="dialog"
@@ -88,7 +89,8 @@ function Lightbox({ project, onClose }: { project: Project; onClose: () => void 
           <ZoomIn className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 

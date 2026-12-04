@@ -50,7 +50,7 @@ export function HeroSection() {
 
   return (
     <section id="hero" data-anim className="relative flex min-h-[100svh] items-center overflow-hidden px-5 pb-16 pt-28 md:px-8 md:pt-32">
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-12 lg:gap-8">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-12 lg:items-start lg:gap-8">
         {/* ---------- copy ---------- */}
         <div className="lg:col-span-7">
           <Reveal className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-line bg-panel py-1.5 pl-2 pr-4 text-xs font-medium text-fg-muted">
@@ -128,7 +128,7 @@ export function HeroSection() {
         </div>
 
         {/* ---------- portrait ---------- */}
-        <Reveal variant="scale" delay={350} className="relative flex justify-center lg:col-span-5 lg:-mt-28 xl:-mt-32">
+        <Reveal variant="scale" delay={350} className="relative flex justify-center lg:col-span-5 lg:-mt-6 xl:-mt-8">
           <div className="relative w-full max-w-[440px]">
             <div className="relative aspect-[3/4]">
               {/* clean arch backdrop */}
