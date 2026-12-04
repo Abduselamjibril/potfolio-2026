@@ -38,6 +38,7 @@ export interface AppShowcase {
   id: string
   name: string
   mark: string
+  logo?: string
   category: string
   tagline: string
   description: string
@@ -51,9 +52,10 @@ export interface AppShowcase {
 
 export const apps: AppShowcase[] = [
   {
-    id: 'alfaruq',
-    name: 'Alfaruq',
+    id: 'alfaruk',
+    name: 'Alfaruk',
     mark: 'AF',
+    logo: '/mockups/alfaruq/logo.png',
     category: 'Video Streaming',
     tagline: 'Islamic Content Streaming',
     description:
@@ -70,26 +72,16 @@ export const apps: AppShowcase[] = [
     tabs: ['Movies', 'Service', 'Khadim', 'Iqra', 'Settings'],
     screens: [
       {
-        label: 'Welcome',
-        kind: 'splash',
-        title: 'Watch at your own convenience',
-        subtitle: 'Stream from one or more devices, anytime, from anywhere.',
-        cta: 'Continue with phone number',
-      },
-      {
         label: 'Home',
-        kind: 'stream',
-        title: 'Featured Movies',
-        subtitle: 'Omar · Historical drama',
-        cta: 'Watch Now',
-        items: ['Related Films', 'Series', 'Documentaries'],
+        image: '/mockups/alfaruq/home.jpg',
       },
       {
-        label: 'Details',
-        kind: 'detail',
-        title: 'The Messenger',
-        subtitle: '2024 · Drama · HD',
-        cta: 'Watch Now',
+        label: 'Ibada Center',
+        image: '/mockups/alfaruq/ibada center.jpg',
+      },
+      {
+        label: 'Services',
+        image: '/mockups/alfaruq/services.jpg',
       },
     ],
     stats: [
@@ -104,6 +96,7 @@ export const apps: AppShowcase[] = [
     id: 'inaya',
     name: 'iNaya Records',
     mark: 'iN',
+    logo: '/mockups/inaya/logo.jpg',
     category: 'Audio Streaming',
     tagline: 'For Your Soul',
     description:
@@ -120,33 +113,24 @@ export const apps: AppShowcase[] = [
     tabs: ['Home', 'Library', 'Deen', 'Shorts', 'Profile'],
     screens: [
       {
-        label: 'Welcome',
-        kind: 'splash',
-        title: "The home of Ethiopia's spiritual sound.",
-        subtitle: 'Hundreds of beloved Menzuma and Neshida recordings in one place.',
-        cta: 'Continue',
-      },
-      {
         label: 'Home',
-        kind: 'stream',
-        title: 'Recommended for you',
-        subtitle: 'Sober · New release',
-        cta: 'Play',
-        items: ['Madih', 'Nasheed', 'Hadra'],
-        circles: true,
-      },
-      {
-        label: 'Now Playing',
-        kind: 'player',
-        title: 'Getaye Endet Nehu',
-        subtitle: 'Muhammed Amin',
+        image: '/mockups/inaya/home.jpg',
       },
       {
         label: 'Library',
-        kind: 'list',
-        title: 'Your Library',
-        cta: 'Play',
-        items: ['Liked Songs|128 tracks', 'Jumua Collection|Playlist · 24 tracks', 'Mawlid Specials|Album · 12 tracks', 'Downloaded|Offline · 46 tracks'],
+        image: '/mockups/inaya/library.jpg',
+      },
+      {
+        label: 'Player',
+        image: '/mockups/inaya/player.jpg',
+      },
+      {
+        label: 'Guide',
+        image: '/mockups/inaya/guide.jpg',
+      },
+      {
+        label: 'Quran',
+        image: '/mockups/inaya/quran.jpg',
       },
     ],
     stats: [
@@ -161,6 +145,7 @@ export const apps: AppShowcase[] = [
     id: 'minber',
     name: 'Minber TV',
     mark: 'MT',
+    logo: '/mockups/minber/logo.webp',
     category: 'Media Super App',
     tagline: 'Media · Events · Community',
     description:
@@ -178,26 +163,19 @@ export const apps: AppShowcase[] = [
     screens: [
       {
         label: 'Home',
-        kind: 'stream',
-        title: 'Live & Trending',
-        subtitle: 'Friday Khutbah · Live now',
-        cta: 'Watch Live',
-        items: ['Programs', 'Quizzes', 'Shows'],
+        image: '/mockups/minber/home.jpg',
       },
       {
-        label: 'Tickets',
-        kind: 'list',
-        title: 'Upcoming Events',
-        cta: 'Ticket',
-        items: ['Annual Mawlid Night|Sat, 12 Oct · Millennium Hall', 'Youth Conference|Sun, 20 Oct · Skylight', 'Charity Iftar|Fri, 1 Nov · Addis Ababa', 'Quran Competition|Sat, 9 Nov · Grand Masjid'],
+        label: 'Videos',
+        image: '/mockups/minber/videos.jpg',
       },
       {
-        label: 'Donations',
-        kind: 'dashboard',
-        title: 'Donation Campaign',
-        subtitle: 'Masjid renovation fund',
-        cta: 'Donate Now',
-        items: ['ETB 842K', 'raised of ETB 1.2M goal', 'Donors|3,184', 'Days left|12', 'Tickets sold|9.6K', 'Live viewers|1.2K'],
+        label: 'Prayer',
+        image: '/mockups/minber/prayer.jpg',
+      },
+      {
+        label: 'Sub App',
+        image: '/mockups/minber/sub app.jpg',
       },
     ],
     stats: [
@@ -212,6 +190,7 @@ export const apps: AppShowcase[] = [
     id: 'basirah',
     name: 'Basirah',
     mark: 'BS',
+    logo: '/mockups/basirah/logo.jpg',
     category: 'Learning & Media',
     tagline: 'Learn · Listen · Grow',
     description:
@@ -228,25 +207,16 @@ export const apps: AppShowcase[] = [
     tabs: ['Home', 'Courses', 'Audio', 'Saved', 'Profile'],
     screens: [
       {
-        label: 'Welcome',
-        kind: 'splash',
-        title: 'Knowledge that lights the way.',
-        subtitle: 'Courses, lectures and audio from trusted scholars.',
-        cta: 'Get Started',
+        label: 'Home',
+        image: '/mockups/basirah/home.jpg',
       },
       {
-        label: 'Courses',
-        kind: 'stream',
-        title: 'Continue learning',
-        subtitle: 'Seerah · Lesson 12 of 30',
-        cta: 'Resume',
-        items: ['Popular Courses', 'Audio Series', 'Short Clips'],
+        label: 'My Learning',
+        image: '/mockups/basirah/my learning.jpg',
       },
       {
-        label: 'Lecture',
-        kind: 'player',
-        title: 'Lessons from the Seerah',
-        subtitle: 'Episode 12',
+        label: 'Library',
+        image: '/mockups/basirah/library.jpg',
       },
     ],
     stats: [
@@ -257,97 +227,12 @@ export const apps: AppShowcase[] = [
     stack: ['Laravel', 'PHP', 'React', 'Flutter', 'Firebase', 'Stripe'],
     link: 'https://play.google.com/store/apps/details?id=com.basirahtv.app',
   },
-  {
-    id: 'hobbe',
-    name: 'HOBBE',
-    mark: 'HB',
-    category: 'Events & Live',
-    tagline: 'Events, tickets & live streams',
-    description:
-      'A Flutter app for event management and ticketing, with real-time communication and WebRTC live streaming. I worked on the event and ticket flows, chat, and streaming features.',
-    theme: {
-      bg: '#120c1f',
-      surface: '#1d1530',
-      primary: '#8b5cf6',
-      secondary: '#f97316',
-      text: '#f5f0ff',
-      muted: '#a397bd',
-      onPrimary: '#ffffff',
-    },
-    tabs: ['Explore', 'Live', 'Tickets', 'Chat', 'Me'],
-    screens: [
-      {
-        label: 'Explore',
-        kind: 'list',
-        title: 'Discover Events',
-        cta: 'Join',
-        items: ['Photography Walk|Sat · Entoto Park', 'Indie Music Night|Live · 2.4K watching', 'Startup Mixer|Thu · Bole', 'Art & Coffee|Sun · Piassa'],
-      },
-      {
-        label: 'Live',
-        kind: 'detail',
-        title: 'Indie Music Night',
-        subtitle: '2.4K watching · Live',
-        cta: 'Join Stream',
-        live: true,
-      },
-    ],
-    stats: [
-      { value: 'WebRTC', label: 'Live video' },
-      { value: 'Socket.IO', label: 'Realtime' },
-      { value: 'On hold', label: 'Status' },
-    ],
-    stack: ['Flutter', 'Supabase', 'Socket.IO', 'Firebase', 'WebRTC'],
-  },
-  {
-    id: 'diabetic',
-    name: 'Diabetic Aid',
-    mark: 'DA',
-    category: 'HealthTech · ML',
-    tagline: 'Smarter Type 2 care',
-    description:
-      'My graduation capstone: a Flutter app for managing Type 2 diabetes, with vitals tracking, doctor-patient chat, and a Python machine-learning model that predicts risk.',
-    theme: {
-      bg: '#fbf7f4',
-      surface: '#ffffff',
-      primary: '#e11d48',
-      secondary: '#0ea5e9',
-      text: '#1c1917',
-      muted: '#8a817c',
-      onPrimary: '#ffffff',
-    },
-    tabs: ['Today', 'Vitals', 'Chat', 'Risk', 'Me'],
-    screens: [
-      {
-        label: 'Vitals',
-        kind: 'dashboard',
-        title: 'Glucose today',
-        subtitle: 'Within healthy range',
-        cta: 'Log reading',
-        items: ['108 mg/dL', 'Fasting · 7:30 AM', 'Heart rate|72 bpm', 'Pressure|118/76', 'Steps|6,240', 'Risk score|Low'],
-      },
-      {
-        label: 'Doctors',
-        kind: 'list',
-        title: 'Your Care Team',
-        cta: 'Chat',
-        items: ['Dr. Hanan|Endocrinology · Online', 'Dr. Yonas|Nutrition · Replied 2m ago', 'Dr. Sara|General practice', 'Lab Results|HbA1c · 6.4%'],
-      },
-    ],
-    stats: [
-      { value: 'ML', label: 'Risk model' },
-      { value: 'Chat', label: 'Realtime' },
-      { value: 'Capstone', label: 'Academic' },
-    ],
-    stack: ['Flutter', 'Python', 'Scikit-learn', 'Node.js', 'Socket.IO'],
-  },
 ]
 
-/** Slides cycled in the hero phone: a curated mix across apps */
+/** Slides cycled in the hero phone: the Home screen of each app */
 export const heroSlides: { appId: string; screen: number }[] = [
-  { appId: 'inaya', screen: 2 },
-  { appId: 'alfaruq', screen: 1 },
-  { appId: 'inaya', screen: 1 },
-  { appId: 'minber', screen: 1 },
+  { appId: 'inaya', screen: 0 },
+  { appId: 'alfaruk', screen: 0 },
+  { appId: 'minber', screen: 0 },
   { appId: 'basirah', screen: 0 },
 ]

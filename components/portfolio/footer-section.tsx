@@ -15,7 +15,7 @@ import { SectionHeading } from './section-heading'
 export function CtaSection() {
   return (
     <section data-anim className="relative px-5 md:px-8">
-      <Reveal variant="scale" className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-[#0b0a12] px-7 py-16 text-white md:px-16 md:py-20">
+      <Reveal variant="scale" className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-[#071224] px-7 py-16 text-white md:px-16 md:py-20">
         <div aria-hidden="true" className="absolute inset-0">
           <div className="absolute inset-0" style={{ background: 'radial-gradient(30rem 22rem at 0% 0%, color-mix(in oklab, var(--brand) 55%, transparent), transparent 70%), radial-gradient(30rem 22rem at 90% 110%, color-mix(in oklab, var(--brand-2) 45%, transparent), transparent 70%)' }} />
           <div className="absolute inset-0 bg-circuit-dark opacity-90" />
@@ -44,7 +44,7 @@ export function CtaSection() {
           <Magnetic strength={0.4}>
             <a
               href="#contact"
-              className="group relative flex h-40 w-40 items-center justify-center rounded-full bg-white text-[#0b0a12] shadow-[0_20px_60px_-15px_rgba(255,255,255,0.4)] transition-transform duration-500 hover:scale-105 md:h-44 md:w-44"
+              className="group relative flex h-40 w-40 items-center justify-center rounded-full bg-white text-[#071224] shadow-[0_20px_60px_-15px_rgba(255,255,255,0.4)] transition-transform duration-500 hover:scale-105 md:h-44 md:w-44"
             >
               <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full animate-spin-slow" aria-hidden="true">
                 <defs>

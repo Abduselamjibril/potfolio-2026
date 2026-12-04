@@ -102,15 +102,13 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
         <div className="relative m-2 aspect-[16/11] overflow-hidden rounded-[1.35rem] bg-ink-2">
           {project.image && !failed ? (
             <button type="button" onClick={onOpen} aria-label={`Open ${project.title} preview`} className="relative block h-full w-full cursor-zoom-in">
-              {/* blurred fill so full mockups fit without cropping */}
-              <img src={project.image.replace(/\.webp$/, '-bg.webp')} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-70" />
               <img
                 src={project.image}
                 alt={`${project.title} preview`}
                 loading="lazy"
                 decoding="async"
                 onError={() => setFailed(true)}
-                className="relative h-full w-full object-contain transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.06]"
+                className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.06]"
               />
             </button>
           ) : (

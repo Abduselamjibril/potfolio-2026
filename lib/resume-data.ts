@@ -20,7 +20,7 @@ export const resume = {
     { value: '3+', label: 'Years in production' },
     { value: '7', label: 'Projects delivered' },
     { value: '10K+', label: 'Downloads, top apps' },
-    { value: '5.0★', label: 'Alfaruq rating' },
+    { value: '5.0★', label: 'Alfaruk rating' },
   ],
 
   company: {
@@ -40,7 +40,7 @@ export const resume = {
 
   contributions: [
     'Progressed through two internships, remote development, permanent employment, and successive promotions.',
-    'Contributed to Basirah during the remote period; worked on Minber, Alfaruq, iNaya Records, and RMS during full-time employment.',
+    'Contributed to Basirah during the remote period; worked on Minber, Alfaruk, iNaya Records, and RMS during full-time employment.',
     'Led end-to-end development across production projects, from requirements and architecture through implementation, deployment, and maintenance.',
     'Designed APIs, authentication/RBAC, payment integrations and webhooks; managed relational schemas, migrations, indexing, query optimization, and transactions.',
     'Built background workers and scheduled jobs with Redis/BullMQ; implemented real-time features with Socket.IO/WebSockets and performance techniques including caching and pagination.',
@@ -72,7 +72,7 @@ export const resume = {
       reach: ['10K+ downloads'],
     },
     {
-      name: 'Alfaruq App',
+      name: 'Alfaruk App',
       kind: 'Streaming & Media Platform',
       role: 'Backend & Admin Developer',
       stack: ['NestJS', 'TypeScript', 'PostgreSQL', 'TypeORM', 'React', 'Docker'],

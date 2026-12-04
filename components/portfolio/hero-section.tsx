@@ -113,7 +113,6 @@ export function HeroSection() {
                 </a>
               </Magnetic>
             ))}
-            <span className="ml-2 hidden font-script text-xl text-fg-dim sm:block">← say salaam</span>
           </Reveal>
 
           <Reveal delay={850} className="mt-12 grid max-w-2xl grid-cols-2 gap-y-6 border-t border-line pt-8 sm:grid-cols-4">
@@ -129,98 +128,45 @@ export function HeroSection() {
         </div>
 
         {/* ---------- portrait ---------- */}
-        <Reveal variant="scale" delay={350} className="relative flex justify-center lg:col-span-5 lg:-mt-20 xl:-mt-24">
-          <div className="relative w-full max-w-[460px]">
+        <Reveal variant="scale" delay={350} className="relative flex justify-center lg:col-span-5 lg:-mt-28 xl:-mt-32">
+          <div className="relative w-full max-w-[440px]">
             <div className="relative aspect-[3/4]">
-              {/* arch backdrop */}
+              {/* clean arch backdrop */}
               <div
                 aria-hidden="true"
                 className="absolute inset-x-[7%] bottom-0 top-[11%] overflow-hidden rounded-b-[2.5rem] rounded-t-full border border-line-strong"
                 style={{
                   background:
-                    'linear-gradient(180deg, color-mix(in oklab, var(--brand) 34%, transparent) 0%, color-mix(in oklab, var(--brand-2) 16%, transparent) 55%, color-mix(in oklab, var(--ink-2) 70%, transparent) 100%)',
+                    'linear-gradient(180deg, color-mix(in oklab, var(--brand) 28%, transparent) 0%, color-mix(in oklab, var(--brand-2) 12%, transparent) 55%, color-mix(in oklab, var(--ink-2) 70%, transparent) 100%)',
                 }}
               >
-                <div className="absolute inset-0 bg-grid opacity-70" />
                 <div
                   className="absolute left-1/2 top-[14%] aspect-square w-[85%] -translate-x-1/2 rounded-full"
-                  style={{ background: 'radial-gradient(circle, color-mix(in oklab, var(--brand) 50%, transparent), transparent 68%)' }}
+                  style={{ background: 'radial-gradient(circle, color-mix(in oklab, var(--brand) 42%, transparent), transparent 68%)' }}
                 />
                 <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-2/80 to-transparent" />
-              </div>
-
-              {/* orbit ring around the head */}
-              <div
-                aria-hidden="true"
-                className="absolute left-1/2 top-[1%] aspect-square w-[80%] -translate-x-1/2 rounded-full border border-dashed border-line-strong animate-spin-slow"
-              >
-                <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-brand shadow-[0_0_16px_var(--brand)]" />
-                <span className="absolute -bottom-1 left-[20%] h-2 w-2 rounded-full bg-brand-2" />
               </div>
 
               {/* the portrait: head and shoulders break out of the arch */}
               <img
                 src="/profile.webp"
                 alt="Abduselam Jibril Ahmed"
-                width={900}
-                height={1198}
+                width={754}
+                height={1024}
                 fetchPriority="high"
                 decoding="async"
                 draggable={false}
                 className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 select-none object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.35)]"
                 style={{
-                  maskImage: 'linear-gradient(to bottom, #000 80%, transparent 100%)',
-                  WebkitMaskImage: 'linear-gradient(to bottom, #000 80%, transparent 100%)',
+                  maskImage: 'linear-gradient(to bottom, #000 82%, transparent 100%)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, #000 82%, transparent 100%)',
                 }}
               />
-
-              {/* name plate */}
-              <div className="absolute inset-x-0 bottom-4 z-20 flex justify-center">
-                <div className="flex items-center gap-3 rounded-full border border-line bg-panel-solid py-2 pl-2 pr-5 shadow-[0_12px_28px_-16px_rgba(0,0,0,0.45)]">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-2 font-display text-xs font-extrabold text-white">
-                    AJ
-                  </span>
-                  <div className="leading-tight">
-                    <p className="text-sm font-bold text-fg">Abduselam Jibril</p>
-                    <p className="text-[11px] text-fg-muted">Senior Software Developer</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* floating: available */}
-            <div
-              className="absolute right-0 top-[22%] z-20 hidden items-center gap-3 rounded-2xl border border-line bg-panel-solid px-4 py-3 shadow-[0_12px_28px_-16px_rgba(0,0,0,0.4)] animate-float sm:flex lg:-right-8"
-              style={{ animationDelay: '-3s' }}
-            >
-              <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_12px_#10b981]" />
-              <div>
-                <p className="text-sm font-semibold text-fg">Open to work</p>
-                <p className="text-[11px] text-fg-muted">Addis Ababa · Remote</p>
-              </div>
-            </div>
-
-            {/* floating: experience */}
-            <div className="absolute right-2 top-[50%] z-20 hidden rounded-2xl border border-line bg-panel-solid px-4 py-3 text-center shadow-[0_12px_28px_-16px_rgba(0,0,0,0.4)] animate-float sm:block lg:-right-4">
-              <p className="font-display text-2xl font-extrabold text-gradient">3+</p>
-              <p className="text-[11px] text-fg-muted">Years shipping</p>
             </div>
 
             {/* mini live phone: still swipeable */}
             <div className="absolute -left-4 bottom-10 z-30 hidden origin-bottom-left scale-[0.42] sm:block xl:-left-12 xl:scale-[0.46]">
               <PhoneMockup slides={slides} tilt={false} showDots={false} autoPlay={3800} />
-            </div>
-
-            {/* handwritten note */}
-            <div className="pointer-events-none absolute -left-2 top-2 hidden -rotate-[8deg] font-script text-[26px] leading-[0.95] text-brand xl:block">
-              Build.
-              <br />
-              Ship.
-              <br />
-              Scale.
-              <svg viewBox="0 0 120 30" className="mt-1 h-6 w-24" aria-hidden="true">
-                <path d="M4 20 C 30 4, 60 30, 116 8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-              </svg>
             </div>
           </div>
         </Reveal>

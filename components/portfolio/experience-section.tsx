@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { Building2, CheckCircle2, MapPin } from 'lucide-react'
+import { CheckCircle2, MapPin } from 'lucide-react'
 import { Reveal } from '@/components/fx/reveal'
 import { experiences } from '@/lib/portfolio-data'
 import { SectionHeading } from './section-heading'
@@ -73,8 +73,8 @@ export function ExperienceSection() {
             />
             <Reveal className="glass rounded-[1.5rem] p-6">
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand/10 text-brand">
-                  <Building2 className="h-5 w-5" aria-hidden="true" />
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand/10 p-1.5">
+                  <img src="/skylink-mark.png" alt="Sky Link Technologies PLC" className="h-full w-full object-contain" />
                 </span>
                 <div>
                   <p className="font-semibold text-fg">Sky Link Technologies PLC</p>

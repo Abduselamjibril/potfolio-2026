@@ -101,17 +101,25 @@ function Waves({ className }: { className?: string }) {
 function Mark({ app, size = 24 }: { app: AppShowcase; size?: number }) {
   return (
     <div
-      className="flex shrink-0 items-center justify-center font-display font-extrabold"
+      className="flex shrink-0 items-center justify-center overflow-hidden font-display font-extrabold"
       style={{
         width: size,
         height: size,
         borderRadius: size * 0.3,
-        background: 'var(--a-primary)',
+        background: app.logo ? 'var(--a-bg)' : 'var(--a-primary)',
         color: 'var(--a-on)',
         fontSize: size * 0.4,
       }}
     >
-      {app.mark}
+      {app.logo ? (
+        <img
+          src={app.logo}
+          alt={`${app.name} logo`}
+          className={cn('h-full w-full', app.logo.endsWith('.png') ? 'object-contain p-1' : 'object-cover')}
+        />
+      ) : (
+        app.mark
+      )}
     </div>
   )
 }

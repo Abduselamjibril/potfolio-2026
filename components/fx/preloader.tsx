@@ -34,7 +34,7 @@ const T = {
 const C = {
   green: '#4ade80',
   cyan: '#22d3ee',
-  violet: '#a78bfa',
+  violet: '#60a5fa',
   pink: '#f472b6',
   string: '#bef264',
   prop: '#93c5fd',
@@ -140,7 +140,7 @@ export function Preloader() {
       {(['top', 'bottom'] as const).map((side) => (
         <div
           key={side}
-          className={cn('absolute inset-x-0 h-1/2 overflow-hidden bg-[#07080d]', side === 'top' ? 'top-0' : 'bottom-0')}
+          className={cn('absolute inset-x-0 h-1/2 overflow-hidden bg-[#040b18]', side === 'top' ? 'top-0' : 'bottom-0')}
           style={{
             transform: leaving ? `translate3d(0, ${side === 'top' ? '-100%' : '100%'}, 0)` : 'none',
             transition: 'transform 0.9s cubic-bezier(0.76, 0, 0.24, 1) 0.15s',
@@ -163,11 +163,11 @@ export function Preloader() {
         aria-hidden="true"
         className="absolute inset-x-0 top-1/2 h-px origin-center"
         style={{
-          background: 'linear-gradient(90deg, transparent, #8b5cf6, #22d3ee, transparent)',
+          background: 'linear-gradient(90deg, transparent, #3b82f6, #38bdf8, transparent)',
           transform: `scaleX(${progress})`,
           opacity: leaving ? 0 : 0.9,
           transition: 'opacity 0.3s ease',
-          boxShadow: '0 0 18px #8b5cf6',
+          boxShadow: '0 0 18px #3b82f6',
         }}
       />
 
@@ -181,7 +181,7 @@ export function Preloader() {
         }}
       >
         <div
-          className="w-full max-w-[680px] overflow-hidden rounded-2xl border border-white/10 bg-[#0c0e15] font-mono text-[11.5px] leading-relaxed shadow-[0_30px_80px_-30px_rgba(139,92,246,0.45)] sm:text-[13px]"
+          className="w-full max-w-[680px] overflow-hidden rounded-2xl border border-sky-200/10 bg-[#081326] font-mono text-[11.5px] leading-relaxed shadow-[0_30px_80px_-30px_rgba(59,130,246,0.45)] sm:text-[13px]"
           style={{ animation: 'modal-in 0.5s cubic-bezier(0.16,1,0.3,1) both' }}
         >
           {/* title bar */}

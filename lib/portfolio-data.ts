@@ -59,7 +59,7 @@ export const experiences: Experience[] = [
     period: 'June 2025 - January 2026',
     description: 'Developed and maintained application features across backend services and administrative platforms.',
     highlights: [
-      'Worked on Minber TV, Alfaruq, iNaya Records, and RMS during full-time employment.',
+      'Worked on Minber TV, Alfaruk, iNaya Records, and RMS during full-time employment.',
       'Applied database migrations, indexing, query optimization, caching, pagination, security checks, and Swagger API testing before QA.',
     ],
   },
@@ -107,9 +107,9 @@ export const projects: Project[] = [
     linkLabel: 'View on Google Play',
   },
   {
-    id: 'alfaruq',
+    id: 'alfaruk',
     category: 'Video Streaming',
-    title: 'Alfaruq App - Streaming & Media Platform',
+    title: 'Alfaruk App - Streaming & Media Platform',
     description: 'Independently developed the backend API and admin web app for movies, series, documentaries, news, and Quran content.',
     tags: ['NestJS', 'TypeScript', 'PostgreSQL', 'TypeORM', 'React', 'Docker'],
     image: '/projects/alfaruk.webp',

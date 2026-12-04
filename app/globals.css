@@ -6,7 +6,7 @@
 /* ------------------------------------------------------------------ */
 /*  Design tokens                                                      */
 /*  Light = warm editorial cream + terracotta                          */
-/*  Dark  = deep ink + electric violet / cyan                          */
+/*  Dark  = deep midnight navy + electric royal / sky blue             */
 /* ------------------------------------------------------------------ */
 
 :root {
@@ -25,7 +25,7 @@
   --glow: rgba(181, 80, 42, 0.22);
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 10px 24px -16px rgba(70, 40, 15, 0.25);
   --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='rgba(80,50,25,0.13)' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 24h34l12 12v26'/%3E%3Cpath d='M140 24h-30l-12-12V0'/%3E%3Cpath d='M98 140v-22l-12-12H62'/%3E%3Cpath d='M0 88h16l12 12v16'/%3E%3Cpath d='M140 88h-22l-12-12V52'/%3E%3Cpath d='M18 0v10'/%3E%3Cpath d='M18 140v-8'/%3E%3Ccircle cx='46' cy='65' r='3'/%3E%3Ccircle cx='59' cy='106' r='3'/%3E%3Ccircle cx='28' cy='119' r='3'/%3E%3Ccircle cx='106' cy='49' r='3'/%3E%3Ccircle cx='18' cy='13' r='3'/%3E%3Ccircle cx='18' cy='129' r='2'/%3E%3Cpath d='M70 44h6M73 41v6'/%3E%3Cpath d='M118 120h6M121 117v6'/%3E%3C/svg%3E");
-  --pattern-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='rgba(255,255,255,0.075)' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 24h34l12 12v26'/%3E%3Cpath d='M140 24h-30l-12-12V0'/%3E%3Cpath d='M98 140v-22l-12-12H62'/%3E%3Cpath d='M0 88h16l12 12v16'/%3E%3Cpath d='M140 88h-22l-12-12V52'/%3E%3Cpath d='M18 0v10'/%3E%3Cpath d='M18 140v-8'/%3E%3Ccircle cx='46' cy='65' r='3'/%3E%3Ccircle cx='59' cy='106' r='3'/%3E%3Ccircle cx='28' cy='119' r='3'/%3E%3Ccircle cx='106' cy='49' r='3'/%3E%3Ccircle cx='18' cy='13' r='3'/%3E%3Ccircle cx='18' cy='129' r='2'/%3E%3Cpath d='M70 44h6M73 41v6'/%3E%3Cpath d='M118 120h6M121 117v6'/%3E%3C/svg%3E");
+  --pattern-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='rgba(148,197,255,0.08)' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 24h34l12 12v26'/%3E%3Cpath d='M140 24h-30l-12-12V0'/%3E%3Cpath d='M98 140v-22l-12-12H62'/%3E%3Cpath d='M0 88h16l12 12v16'/%3E%3Cpath d='M140 88h-22l-12-12V52'/%3E%3Cpath d='M18 0v10'/%3E%3Cpath d='M18 140v-8'/%3E%3Ccircle cx='46' cy='65' r='3'/%3E%3Ccircle cx='59' cy='106' r='3'/%3E%3Ccircle cx='28' cy='119' r='3'/%3E%3Ccircle cx='106' cy='49' r='3'/%3E%3Ccircle cx='18' cy='13' r='3'/%3E%3Ccircle cx='18' cy='129' r='2'/%3E%3Cpath d='M70 44h6M73 41v6'/%3E%3Cpath d='M118 120h6M121 117v6'/%3E%3C/svg%3E");
 
   /* shadcn compatibility */
   --background: var(--ink);
@@ -51,21 +51,21 @@
 }
 
 .dark {
-  --ink: #06070c;
-  --ink-2: #0b0d15;
-  --panel: rgba(255, 255, 255, 0.035);
-  --panel-solid: #0e1019;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --fg: #f4f4f7;
-  --fg-muted: #a2a6b6;
-  --fg-dim: #626779;
-  --brand: #8b5cf6;
-  --brand-2: #22d3ee;
+  --ink: #040b18;
+  --ink-2: #081326;
+  --panel: rgba(148, 197, 255, 0.045);
+  --panel-solid: #0b1830;
+  --line: rgba(148, 197, 255, 0.11);
+  --line-strong: rgba(148, 197, 255, 0.22);
+  --fg: #f0f6ff;
+  --fg-muted: #94a8c7;
+  --fg-dim: #5c7193;
+  --brand: #1d4ed8;
+  --brand-2: #2563eb;
   --brand-fg: #ffffff;
-  --glow: rgba(139, 92, 246, 0.35);
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 12px 28px -18px rgba(0, 0, 0, 0.7);
-  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='rgba(255,255,255,0.075)' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 24h34l12 12v26'/%3E%3Cpath d='M140 24h-30l-12-12V0'/%3E%3Cpath d='M98 140v-22l-12-12H62'/%3E%3Cpath d='M0 88h16l12 12v16'/%3E%3Cpath d='M140 88h-22l-12-12V52'/%3E%3Cpath d='M18 0v10'/%3E%3Cpath d='M18 140v-8'/%3E%3Ccircle cx='46' cy='65' r='3'/%3E%3Ccircle cx='59' cy='106' r='3'/%3E%3Ccircle cx='28' cy='119' r='3'/%3E%3Ccircle cx='106' cy='49' r='3'/%3E%3Ccircle cx='18' cy='13' r='3'/%3E%3Ccircle cx='18' cy='129' r='2'/%3E%3Cpath d='M70 44h6M73 41v6'/%3E%3Cpath d='M118 120h6M121 117v6'/%3E%3C/svg%3E");
+  --glow: rgba(29, 78, 216, 0.35);
+  --shadow: 0 1px 0 rgba(148, 197, 255, 0.07) inset, 0 12px 28px -18px rgba(2, 6, 18, 0.8);
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='rgba(148,197,255,0.08)' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 24h34l12 12v26'/%3E%3Cpath d='M140 24h-30l-12-12V0'/%3E%3Cpath d='M98 140v-22l-12-12H62'/%3E%3Cpath d='M0 88h16l12 12v16'/%3E%3Cpath d='M140 88h-22l-12-12V52'/%3E%3Cpath d='M18 0v10'/%3E%3Cpath d='M18 140v-8'/%3E%3Ccircle cx='46' cy='65' r='3'/%3E%3Ccircle cx='59' cy='106' r='3'/%3E%3Ccircle cx='28' cy='119' r='3'/%3E%3Ccircle cx='106' cy='49' r='3'/%3E%3Ccircle cx='18' cy='13' r='3'/%3E%3Ccircle cx='18' cy='129' r='2'/%3E%3Cpath d='M70 44h6M73 41v6'/%3E%3Cpath d='M118 120h6M121 117v6'/%3E%3C/svg%3E");
   --destructive: #ef4444;
 }
 

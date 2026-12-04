@@ -100,7 +100,7 @@ const registry: Record<string, Entry> = {
   Firebase: { kind: 'brand', icon: siFirebase, color: '#FFA000' },
   Supabase: { kind: 'brand', icon: siSupabase },
 
-  'Modular monolith': { kind: 'lucide', icon: Boxes, color: '#8B5CF6' },
+  'Modular monolith': { kind: 'lucide', icon: Boxes, color: '#3B82F6' },
   Microservices: { kind: 'lucide', icon: Network, color: '#06B6D4' },
   'Layered architecture': { kind: 'lucide', icon: Layers, color: '#F59E0B' },
   BullMQ: { kind: 'text', text: 'MQ', color: '#E0234E' },
@@ -128,7 +128,7 @@ const registry: Record<string, Entry> = {
 
   Agile: { kind: 'brand', icon: siJira },
   Scrum: { kind: 'brand', icon: siScrumalliance },
-  'Code Review': { kind: 'lucide', icon: GitPullRequest, color: '#8B5CF6' },
+  'Code Review': { kind: 'lucide', icon: GitPullRequest, color: '#3B82F6' },
   'API Documentation': { kind: 'brand', icon: siSwagger },
   'Technical Documentation': { kind: 'lucide', icon: FileText, color: '#64748B' },
 
@@ -147,7 +147,7 @@ function isTooDark(hex: string) {
 }
 
 export function TechIcon({ name, className }: { name: string; className?: string }) {
-  const entry = registry[name] ?? { kind: 'lucide' as const, icon: Workflow, color: '#8B5CF6' }
+  const entry = registry[name] ?? { kind: 'lucide' as const, icon: Workflow, color: '#3B82F6' }
 
   if (entry.kind === 'brand') {
     const hex = entry.color ?? `#${entry.icon.hex}`

@@ -1,6 +1,6 @@
 import { Sparkle } from 'lucide-react'
 
-const products = ['Minber TV', 'Alfaruq', 'Basirah', 'iNaya Records', 'RMS', 'BMS', 'Cafe Arigato', 'HOBBE', 'Diabetic Aid']
+const products = ['Minber TV', 'Alfaruk', 'Basirah', 'iNaya Records', 'RMS', 'BMS', 'Cafe Arigato', 'HOBBE', 'Diabetic Aid']
 
 export function MarqueeBand() {
   const row = [...products, ...products]

@@ -44,7 +44,7 @@ function Terminal() {
   }, [])
 
   return (
-    <div ref={ref} data-anim className="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-[#0b0c12] font-mono text-[12.5px] shadow-[var(--shadow)]">
+    <div ref={ref} data-anim className="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-[#081326] font-mono text-[12.5px] shadow-[var(--shadow)]">
       <div className="flex items-center gap-1.5 border-b border-white/5 px-4 py-3">
         <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
         <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
@@ -57,7 +57,7 @@ function Terminal() {
             <p className="text-white/90">
               <span className="text-emerald-400">➜</span> <span className="text-cyan-300">~</span> {line.cmd}
             </p>
-            <p className="break-words pl-4 text-violet-300/90">{line.out}</p>
+            <p className="break-words pl-4 text-sky-300/90">{line.out}</p>
           </div>
         ))}
         <p className="text-white/90">

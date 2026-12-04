@@ -43,7 +43,7 @@ export function AppsShowcase() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* selector + details */}
           <div className="order-2 lg:order-1 lg:col-span-5">
-            <Reveal className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <Reveal className="grid grid-cols-2 gap-2">
               {apps.map((a, i) => (
                 <button
                   key={a.id}
@@ -56,10 +56,18 @@ export function AppsShowcase() {
                   )}
                 >
                   <span
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-display text-[11px] font-extrabold text-white transition-transform duration-500 group-hover:rotate-[-10deg]"
-                    style={{ background: a.theme.primary }}
+                    className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl font-display text-[11px] font-extrabold text-white transition-transform duration-500 group-hover:rotate-[-10deg]"
+                    style={{ background: a.logo ? a.theme.bg : a.theme.primary }}
                   >
-                    {a.mark}
+                    {a.logo ? (
+                      <img
+                        src={a.logo}
+                        alt={`${a.name} logo`}
+                        className={cn('h-full w-full', a.logo.endsWith('.png') ? 'object-contain p-1.5' : 'object-cover')}
+                      />
+                    ) : (
+                      a.mark
+                    )}
                   </span>
                   <span className="min-w-0">
                     <span className="block truncate text-[13px] font-semibold">{a.name}</span>
